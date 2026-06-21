@@ -17,6 +17,8 @@ import java.util.Objects;
 public class NeonDisableAdvancements extends JavaPlugin implements Listener, CommandExecutor {
     private boolean disableAdvancements;
 
+    private io.papermc.paper.threadedregions.scheduler.ScheduledTask checkTask;
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
@@ -27,7 +29,20 @@ public class NeonDisableAdvancements extends JavaPlugin implements Listener, Com
 
         applyGameRuleToAllWorlds();
 
+        // Enforce the gamerule in a loop every second to prevent other plugins (like Multiverse) from resetting it
+        checkTask = Bukkit.getAsyncScheduler().runAtFixedRate(this, task -> {
+            applyGameRuleToAllWorldsQuietly();
+        }, 1, 1, java.util.concurrent.TimeUnit.SECONDS);
+
         getLogger().info("NeonDisableAdvancements enabled successfully!");
+    }
+
+    @Override
+    public void onDisable() {
+        if (checkTask != null) {
+            checkTask.cancel();
+        }
+        getLogger().info("NeonDisableAdvancements disabled successfully!");
     }
 
     public void loadConfigValues() {
@@ -40,6 +55,16 @@ public class NeonDisableAdvancements extends JavaPlugin implements Listener, Com
             for (World world : Bukkit.getWorlds()) {
                 world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
                 getLogger().info("Disabled advancement announcements for world: " + world.getName());
+            }
+        }
+    }
+
+    private void applyGameRuleToAllWorldsQuietly() {
+        if (disableAdvancements) {
+            for (World world : Bukkit.getWorlds()) {
+                if (Boolean.TRUE.equals(world.getGameRuleValue(GameRule.ANNOUNCE_ADVANCEMENTS))) {
+                    world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+                }
             }
         }
     }
