@@ -1,0 +1,14 @@
+name: NeonDisableAdvancements
+version: 1.0.0
+main: dev.neonjava.neondisableadvancements.NeonDisableAdvancements
+api-version: "1.21"
+folia-supported: true
+description: Native advancement chat announcement blocker using GameRules.
+authors: [ neonjava ]
+
+commands:
+  neondisableadvancements:
+    description: Core command for NeonDisableAdvancements.
+    permission: neondisableadvancements.admin
+    usage: /neondisableadvancements reload
+    aliases: [nda]

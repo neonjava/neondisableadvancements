@@ -1,0 +1,5 @@
+# NeonDisableAdvancements Configuration
+
+# Set to true to disable advancement announcements in the chat for all worlds.
+# This works natively by modifying the game rules on world load.
+disable-advancements: true
