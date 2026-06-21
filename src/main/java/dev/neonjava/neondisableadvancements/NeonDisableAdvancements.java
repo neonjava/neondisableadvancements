@@ -52,20 +52,24 @@ public class NeonDisableAdvancements extends JavaPlugin implements Listener, Com
 
     private void applyGameRuleToAllWorlds() {
         if (disableAdvancements) {
-            for (World world : Bukkit.getWorlds()) {
-                world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-                getLogger().info("Disabled advancement announcements for world: " + world.getName());
-            }
+            Bukkit.getGlobalRegionScheduler().execute(this, () -> {
+                for (World world : Bukkit.getWorlds()) {
+                    world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+                    getLogger().info("Disabled advancement announcements for world: " + world.getName());
+                }
+            });
         }
     }
 
     private void applyGameRuleToAllWorldsQuietly() {
         if (disableAdvancements) {
-            for (World world : Bukkit.getWorlds()) {
-                if (Boolean.TRUE.equals(world.getGameRuleValue(GameRule.ANNOUNCE_ADVANCEMENTS))) {
-                    world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+            Bukkit.getGlobalRegionScheduler().execute(this, () -> {
+                for (World world : Bukkit.getWorlds()) {
+                    if (Boolean.TRUE.equals(world.getGameRuleValue(GameRule.ANNOUNCE_ADVANCEMENTS))) {
+                        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+                    }
                 }
-            }
+            });
         }
     }
 
@@ -89,8 +93,10 @@ public class NeonDisableAdvancements extends JavaPlugin implements Listener, Com
     public void onWorldLoad(WorldLoadEvent event) {
         if (disableAdvancements) {
             World world = event.getWorld();
-            world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-            getLogger().info("Automatically disabled advancement announcements for newly loaded world: " + world.getName());
+            Bukkit.getGlobalRegionScheduler().execute(this, () -> {
+                world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+                getLogger().info("Automatically disabled advancement announcements for newly loaded world: " + world.getName());
+            });
         }
     }
 }
