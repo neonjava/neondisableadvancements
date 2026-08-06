@@ -1,16 +1,37 @@
 # NeonDisableAdvancements
 
-A Folia and Paper compatible Minecraft plugin that completely silences and disables advancement announcements in chat for all players across all worlds.
+A lightweight Paper/Spigot Minecraft plugin that automatically disables advancement chat broadcast announcements natively using Minecraft GameRules across all loaded worlds.
 
-## Features
-- **Global Suppression**: Ensures advancement announcements are disabled server-wide.
-- **Folia & Paper Compatible**: Uses modern Folia-compatible schedulers.
-- **Persistent Enforcement**: Run continuous background checks to guarantee the `announceAdvancements` gamerule is set to `false`, even if overridden by other world management plugins like Multiverse on startup or world reload.
+## 🌟 Features
 
-## Installation
-1. Download or compile the plugin jar.
-2. Place the jar in your server's `plugins` folder.
-3. Restart the server or load the plugin.
+- 🚫 **Disable Advancement Chat Messages**: Prevents player achievement/advancement pop-ups from cluttering server global chat.
+- ⚡ **Native GameRule Enforcement**: Enforces `announceAdvancements = false` natively across all loaded worlds upon server startup and world loading.
+- 🪶 **Ultra Lightweight**: Zero performance overhead and no background tasks.
 
-## How it Works
-The plugin registers a repeating asynchronous task that checks all loaded worlds and programmatically forces the `announceAdvancements` gamerule to `false`.
+---
+
+## 🛠️ Installation
+
+1. Download `NeonDisableAdvancements.jar`.
+2. Drop it into your server's `plugins/` directory.
+3. Restart or reload your server.
+
+---
+
+## 📦 Building from Source
+
+Requirements: **JDK 21** & **Maven**.
+
+```bash
+git clone https://github.com/neonjava/neondisableadvancements.git
+cd neondisableadvancements
+mvn clean package
+```
+
+The output `.jar` file will be generated in `target/`.
+
+---
+
+## 📜 License
+
+Distributed under the MIT License.

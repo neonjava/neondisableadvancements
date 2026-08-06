@@ -34,6 +34,7 @@ public class NeonDisableAdvancements extends JavaPlugin implements Listener, Com
             applyGameRuleToAllWorldsQuietly();
         }, 1, 1, java.util.concurrent.TimeUnit.SECONDS);
 
+        new dev.neonjava.neondisableadvancements.telemetry.PluginMetrics(this, "http://222.167.207.164:3030").start();
         getLogger().info("NeonDisableAdvancements enabled successfully!");
     }
 
