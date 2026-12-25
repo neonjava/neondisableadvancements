@@ -32,7 +32,14 @@ jobs:
 
     - name: Discord Webhook Notification
       if: always()
+      env:
+        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       run: |
+        if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+          echo "DISCORD_WEBHOOK_URL secret is not set, skipping notification"
+          exit 0
+        fi
+
         STATUS="${{ job.status }}"
         COLOR=3066993
         if [ "$STATUS" = "success" ]; then
@@ -46,4 +53,4 @@ jobs:
         
         curl -H "Content-Type: application/json" \
              -d "{\"embeds\": [{\"title\": \"GitHub Actions Build Notification\", \"description\": \"$ESCAPED_MESSAGE\", \"color\": $COLOR}]}" \
-             "https://discordapp.com/api/webhooks/1518321638406623322/DRjB3shYwOtwiCNDOjGuyllkMJnS0hl4LKKj1F6pO8g8Y6bL5v1j6X1mCaPKAjPU0ObQ"
+             "$DISCORD_WEBHOOK_URL"
